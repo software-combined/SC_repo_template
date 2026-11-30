@@ -51,7 +51,7 @@ gh repo create my-project --private --clone --template software-combined/SC_repo
 | Domain layout | Code, docs and plans use the same business-area folders, so a change opens few files |
 | One check command | Lint, types, tests with 80% coverage, import boundaries, file and document sizes, links |
 | GitHub protection | `development` and `main` change only through pull requests with a passing check. Pull requests merge by themselves and clean up their branch |
-| Dependabot | Opens weekly update pull requests for packages and GitHub Actions |
+| Dependabot | Opens weekly pull requests for minor and patch package updates and for GitHub Actions. Major package upgrades are left for a planned change; Dependabot alerts still flag a security fix that needs one |
 
 ## How it keeps you safe
 
