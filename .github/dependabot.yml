@@ -1,0 +1,25 @@
+# The template's own updates. Each starter has its own dependabot.yml, which
+# replaces this file when the starter is applied.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /starters/typescript
+    schedule:
+      interval: weekly
+    groups:
+      packages:
+        patterns: ['*']
+  - package-ecosystem: uv
+    directory: /starters/python
+    schedule:
+      interval: weekly
+    groups:
+      packages:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directories: [/, /starters/typescript, /starters/python]
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

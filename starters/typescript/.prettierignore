@@ -1,0 +1,4 @@
+# Markdown style is owned by the documentation skill, not Prettier.
+*.md
+coverage/
+pnpm-lock.yaml
