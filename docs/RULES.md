@@ -33,8 +33,12 @@ ceiling: the file may shrink but not grow, and the entry goes once it is under 2
 
 - Branch from `development`. Name it `<type>/<short-name>`, such as `feat/invoice-export`.
 - Commit subjects use `<type>: <short summary>`. Types: `feat`, `fix`, `refactor`, `test`, `chore`, `docs`.
-- Keep a pull request small enough to review in one sitting.
-- `development` collects finished work. `main` is the release branch and needs an approval from a code owner.
+- Keep a pull request small enough to read in one sitting.
+- Turn on auto-merge for every pull request: `gh pr merge --auto --merge --delete-branch`.
+  It merges once the check passes and deletes the branch.
+- `development` collects finished work. To release, open a pull request from `development`
+  into `main` and turn on auto-merge without `--delete-branch`. The branch rules stop
+  `development` being deleted.
 
 ## Tests and review
 
@@ -42,6 +46,7 @@ ceiling: the file may shrink but not grow, and the entry goes once it is under 2
 - A bug fix starts with a test that shows the bug.
 - Mock only external services, never your own code.
 - Every commit passes the check command and the `scg-review:pre-commit-review` skill.
+- When a check fails, fix the code. Never weaken a check, test or workflow to make it pass.
 
 ## Safety
 

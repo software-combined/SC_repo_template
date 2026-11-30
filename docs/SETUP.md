@@ -11,17 +11,16 @@ template itself never run this page.
 - Who will use it.
 - The stack. Recommend TypeScript if they are unsure; developers may pick Python
   or another language ([Stacks](STACKS.md)).
-- The GitHub handle of the engineer or team who approves releases to `main`.
 
 ## 2. Check the tools
 
 1. Check `git`, the GitHub CLI `gh` (signed in) and Node.js 22.18 or newer.
-2. For TypeScript, run `corepack enable` so `pnpm` is available. For Python, check `uv`.
+2. For TypeScript, check `pnpm` 12 or newer (install it with `npm install -g pnpm`).
+   For Python, check `uv`.
 3. Check these skills are available: `scg-ponytail:ponytail`,
    `scg-review:pre-commit-review`, `scg-documentation:documentation`,
    `scg-optimise-ci:optimise-ci` and `scg-codebase-readiness:codebase-ai-readiness`.
-4. If a skill is missing, ask the person to install the SCG Router, which
-   installs and updates the SCG skills. Codex users without the Router can run:
+4. If a skill is missing, install it from the public marketplace. In Codex:
 
    ```sh
    codex plugin marketplace add software-combined/SC_AI --ref main
@@ -30,7 +29,11 @@ template itself never run this page.
    codex plugin add scg-documentation@scg-agent-plugins
    ```
 
-5. Run the `scg-review:review-setup` skill's check, so the commit review hooks work.
+   Software Combined staff get the same skills through the SCG Router.
+
+5. If `scg-review` is installed, run its `review-setup` check so the commit
+   review hooks work. If a skill cannot be installed, carry on: `AGENTS.md`
+   and [Rules](RULES.md) hold the same rules.
 
 ## 3. Apply the starter
 
@@ -47,8 +50,7 @@ For another stack, follow the contract in [Stacks](STACKS.md) instead.
 1. Set the project name in `package.json` or `pyproject.toml`.
 2. Replace `README.md` with the skeleton below. Fill every `{{PLACEHOLDER}}`
    and delete rows that do not apply.
-3. Replace `.github/CODEOWNERS` with `* @<release-approver>`, using the handle from step 1.
-4. If the person already named a first business area, rename the `example`
+3. If the person already named a first business area, rename the `example`
    domain to it in `src/`, `docs/` and `plans/` ([Patterns](PATTERNS.md)).
    Otherwise keep the example until the first feature.
 
@@ -62,9 +64,10 @@ node scripts/setup-github.mjs
 node scripts/setup-github.mjs --apply --topics <purpose>,<main-technology>
 ```
 
-It creates `development` and makes it the default branch, protects
-`development` and `main`, turns on secret scanning and Dependabot alerts, and
-sets topics. Read its output: it says which settings GitHub refused.
+It creates `development` and makes it the default branch, requires a passing
+check on pull requests into `development` and `main`, turns on auto-merge and
+branch clean-up, secret scanning, Dependabot alerts and security updates, and
+adds topics. Read its output: it says which settings GitHub refused.
 
 ## 6. Finish
 
@@ -73,9 +76,12 @@ sets topics. Read its output: it says which settings GitHub refused.
 2. Run the check command. It must pass.
 3. Create the branch `chore/setup` from `development` and commit with the
    `scg-review:pre-commit-review` skill.
-4. Open a pull request into `development` and tell the person what changed.
+4. Open a pull request into `development`, turn on auto-merge, and tell the
+   person what changed.
 
 ## README skeleton
+
+Keep the logo block only for a Software Combined project; otherwise delete it.
 
 ```markdown
 <p align="center">
@@ -105,11 +111,12 @@ You should see {{OBSERVABLE_RESULT}}.
 ## Ask your agent for changes
 
 Describe what you want in plain words. The agent follows `AGENTS.md`: it works
-on a branch, runs the checks, and opens a pull request into `development`.
+on a branch, runs the checks, and opens a pull request into `development` that
+merges by itself once the check passes.
 
 ## For maintainers
 
 The check command and test layers are in [Testing](docs/TESTING.md). Rules and
 layout are in [Rules](docs/RULES.md) and [Architecture](docs/ARCHITECTURE.md).
-Releases to `main` need an approval from a code owner.
+To release, open a pull request from `development` into `main` (see [Rules](docs/RULES.md)).
 ```

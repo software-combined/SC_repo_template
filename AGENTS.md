@@ -11,11 +11,12 @@ If `docs/SETUP.md` exists and this repository is not `SC_repo_template` itself
 
 ## Always
 
-- Load the SCG skills: `scg-ponytail:ponytail` before writing or reviewing code,
+- Load these skills: `scg-ponytail:ponytail` before writing or reviewing code,
   `scg-documentation:documentation` before writing docs, and
   `scg-review:pre-commit-review` before every commit.
-- Work on a short-lived branch from `development` and open a pull request into
-  `development`. Never push to `development` or `main` directly.
+- Work on a short-lived branch from `development`, open a pull request into
+  `development` and turn on auto-merge: `gh pr merge --auto --merge --delete-branch`.
+  It merges by itself once the check passes. Never push to `development` or `main`.
 - Run the check command in [Testing](docs/TESTING.md) before every commit. It must pass.
 - Put code in its domain and subdomain. Update that area's docs and plan in the
   same pull request.
