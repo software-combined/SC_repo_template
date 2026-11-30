@@ -1,0 +1,27 @@
+# Settings with real values stay on your machine. List them in .env.example.
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output.
+node_modules/
+.venv/
+dist/
+build/
+coverage/
+.coverage
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Logs, keys, local credentials and editor or system files.
+*.log
+*.pem
+*.key
+.npmrc
+.claude/settings.local.json
+.DS_Store
+.idea/
+.vscode/
