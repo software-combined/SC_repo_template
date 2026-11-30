@@ -1,0 +1,77 @@
+[project]
+name = "my-project"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+serve = "app.main:run"
+
+[dependency-groups]
+dev = [
+  "import-linter==2.17",
+  "pyright==1.1.414",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app", "src/domains", "src/adapters", "src/shared"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+python_files = ["*_test.py"]
+addopts = "--cov --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+# main.py only starts the server; server_test.py covers what it starts.
+omit = ["*_test.py", "src/app/main.py"]
+
+[tool.coverage.report]
+fail_under = 80
+
+# Import direction from docs/ARCHITECTURE.md: app -> adapters -> domains -> shared.
+[tool.importlinter]
+root_packages = ["app", "adapters", "domains", "shared"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers point inward"
+type = "layers"
+layers = ["app", "adapters", "domains", "shared"]
+
+[[tool.importlinter.contracts]]
+name = "Domains do no network or process access"
+type = "forbidden"
+source_modules = ["domains"]
+forbidden_modules = ["http", "urllib", "socket", "subprocess", "shutil"]
+
+# ponytail: one domain importing another domain's internals is not checked here (the TypeScript
+# starter checks it); add one protected contract per domain when a second domain exists.
+[[tool.importlinter.contracts]]
+name = "App, adapters and shared use a domain through its public surface"
+type = "protected"
+protected_modules = ["domains.*.*"]
+allowed_importers = ["domains.*"]
+
+[[tool.importlinter.contracts]]
+name = "No import cycles between sibling modules"
+type = "acyclic_siblings"
+ancestors = ["app", "adapters", "domains", "shared"]
