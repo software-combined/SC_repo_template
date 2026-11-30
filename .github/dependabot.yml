@@ -9,6 +9,10 @@ updates:
     groups:
       packages:
         patterns: ['*']
+    # Major upgrades often break the tools, so make them a planned change instead.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: uv
     directory: /starters/python
     schedule:
@@ -16,6 +20,10 @@ updates:
     groups:
       packages:
         patterns: ['*']
+    # Major upgrades often break the tools, so make them a planned change instead.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directories: [/, /starters/typescript, /starters/python]
     schedule:
